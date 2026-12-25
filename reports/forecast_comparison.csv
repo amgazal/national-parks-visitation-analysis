@@ -1,0 +1,7 @@
+period,method,baseline,median_error,baseline_error,difference,low,high,wins,units,unit_years
+2008-2019,three_year_average,same_month_last_year,0.1679,0.1656,0.0022,-0.0018,0.0059,0.5026,355,4069
+2008-2019,ridge,same_month_last_year,0.1583,0.1656,-0.0074,-0.0105,-0.0039,0.6164,355,4069
+2008-2019,boosting,same_month_last_year,0.1531,0.1656,-0.0126,-0.0158,-0.0102,0.6682,355,4069
+2023-2025,three_year_average,same_month_last_year,0.2098,0.1768,0.0331,0.0225,0.0447,0.4048,356,1050
+2023-2025,ridge,same_month_last_year,0.2087,0.1768,0.0319,0.0229,0.0409,0.421,356,1050
+2023-2025,boosting,same_month_last_year,0.1747,0.1768,-0.0021,-0.008,0.0048,0.581,356,1050

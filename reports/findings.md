@@ -63,3 +63,23 @@ No verified compatible acreage, population, or transport join was established. T
 NPS notes that counting-method changes, estimation, and permanent source errors can affect trends in its [data limitations](https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm). A full unit-by-unit endnote audit remains outside this analysis. Seasonal patterns could guide questions about when to investigate staffing or transit, but decisions need local entrance counts, trail counters, access constraints, and visitor-experience evidence.
 
 Follow the root README to regenerate every table, chart, and notebook. Raw bytes and retrieval timestamps are recorded in the source manifest; API changes can alter future metadata comparisons.
+
+## Forecasts, recovery and seasonal types
+
+Built by `scripts/build_forecasts.py` and explained in `notebooks/03_forecasting_and_recovery.ipynb`. All figures below are in `forecast_summary.json`.
+
+| Period | Method | Median miss, % of annual visits | Difference from last year's value (95% interval) | Unit-years where it did better |
+| --- | --- | --- | --- | --- |
+| 2008–2019 | Same month last year | 16.6 | | |
+| 2008–2019 | Three-year average | 16.8 | +0.2 (−0.2 to +0.6) | 50% |
+| 2008–2019 | Ridge regression | 15.8 | −0.7 (−1.0 to −0.4) | 62% |
+| 2008–2019 | Gradient boosting | 15.3 | −1.3 (−1.6 to −1.0) | 67% |
+| 2023–2025 | Same month last year | 17.7 | | |
+| 2023–2025 | Three-year average | 21.0 | +3.3 (+2.3 to +4.5) | 40% |
+| 2023–2025 | Ridge regression | 20.9 | +3.2 (+2.3 to +4.1) | 42% |
+| 2023–2025 | Gradient boosting | 17.5 | −0.2 (−0.8 to +0.5) | 58% |
+
+- **The gradient boosting settings are a first choice and were never tuned.** A nested search might gain a little.
+- **2020–2022 are excluded** from fitting and from the pooled comparison. Their errors are in `forecast_errors_by_year.csv`.
+- **The range method had one revision.** Scaling by volatility over-widened erratic units, so the square root is used. The coverage figures therefore include a choice made while looking at coverage, and 2026 is the first untouched test.
+- **Seasonal types.** Two types separate most cleanly (silhouette 0.49 against 0.30 for three). Three is the most detailed split that stays repeatable, with mean agreement of 0.95 on refitting. 87% of units keep the type they had in 2017–2019.
