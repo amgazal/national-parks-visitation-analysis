@@ -1,6 +1,12 @@
 # Beyond the Crowds: National Park Visits, 1979–2025
 
-How well can next year's visits to a national park site be forecast? Are visits back to normal since the pandemic? And what kinds of places draw the most people? This project answers from 193,692 official monthly records covering 406 reporting units, and says plainly where the data stop.
+**Why is one park packed while another nearby sits empty?**
+
+When I stay with my aunt in the Bronx, I sometimes walk to a nearby park and sometimes take a bus to one further away. Some felt much more crowded than others, and I wanted to know what was behind it. The National Park Service has counted visits to its own sites every month since 1979, which is enough to look at the question properly. Many Bronx parks belong to the city, so this is about national park sites and not the exact ones I visited.
+
+So this project asks three questions of 193,692 official monthly records: how well can next year's visits be forecast, are visits back to normal since the pandemic, and what kinds of places draw the most people?
+
+Read it with interactive charts at **[amgazal.com/projects/beyond-the-crowds](https://amgazal.com/projects/beyond-the-crowds/)**.
 
 **In short**
 
@@ -28,23 +34,13 @@ Each December from 2007, the model sees only what had been reported and predicts
 
 Comparing 2025 with 2019 alone would mislead, because visits drift anyway. I repeat the same calculation for every earlier base period whose six following years end before 2020, and only call a gap unusual if it falls outside that range. The 33 periods overlap, so they are a yardstick and not independent tests. The data show that 2025 was unusually low. They do not show why, and changes in how some units count visits could contribute.
 
-## Why I started this project
-
-I enjoy visiting parks to observe nature. When I stay with my aunt in the Bronx, I sometimes walk to a nearby park, while other times I take a bus to a more distant park. I noticed that some parks felt much more crowded than others. That observation made me curious about whether there are broader factors associated with visitation.
-
-Many parks in the Bronx are New York City municipal parks, not National Park Service units. This project studies NPS units nationwide, so its results are context for a different population, not direct evidence about the specific parks I visited.
-
-## The original research question
-
-Which characteristics and patterns are associated with higher NPS recreation visitation, and what can those patterns tell us without confusing visit counts with unique visitors or actual crowding?
-
 ## Data sources and methodology
 
 The primary source is the official [NPS Visitor Use Statistics Data Package, 2025](https://catalog.data.gov/dataset/nps-visitor-use-statistics-data-package-2025), downloaded from the NPS DataStore. The XML metadata defines `TRV` as Recreation Visits. The project also saves an [official NPS API](https://developer.nps.gov/api/v1/parks?limit=500&api_key=DEMO_KEY) snapshot for park names, designations, states, and coordinates.
 
 The pipeline validates monthly records and preserves an audit trail for questionable values. I compare annual totals and rankings, then use a consistent 2023–2025 cohort to study seasonality and differences between designations. A small regression benchmark checks whether designation and coordinates help predict visitation for held-out units. The descriptive comparisons are the main result; this is not a causal model.
 
-## Descriptive findings
+## What draws people
 
 - Recreation visits fell from **327.5 million in 2019 to 237.1 million in 2020 (−27.6%)**. The 2025 total was **323.0 million**, down **2.7%** from 2024.
 - The top ten reporting units accounted for **29.1% of 2025 visits**. Blue Ridge Parkway led with **16.53 million**, followed by Golden Gate National Recreation Area (**15.75 million**) and Great Smoky Mountains National Park (**11.53 million**).
@@ -54,8 +50,6 @@ The pipeline validates monthly records and preserves an audit trail for question
 
 Park purpose and setting appear relevant to visitation differences. These comparisons cannot tell whether designation itself attracts visits, or instead reflects attractions, access, nearby population, size, and counting practices. Visit counts are neither unique visitors nor measurements of crowding.
 
-## Figures
-
 ![Annual visitation trend](figures/annual_visitation_trend.png)
 
 ![Equal-unit and volume-weighted seasonal shares for 2023–2025](figures/seasonal_visitation.png)
@@ -63,10 +57,6 @@ Park purpose and setting appear relevant to visitation differences. These compar
 ![Median and interquartile range of recent unit visitation by designation](figures/designation_comparison.png)
 
 ![Top 10 reporting units](figures/top_10_latest_year.png)
-
-## Insights and possible decisions
-
-The rankings and seasonal distribution can help identify where more specific operational questions are useful, such as when to examine staffing, transportation, reservation systems, or visitor communication. Those decisions should be tested with local measures such as entrance counts, trail counters, reservation data, and visitor experience surveys. The evidence supports conditional hypotheses, not causal claims.
 
 ## Limitations and future work
 
